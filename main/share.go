@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"net/http"
 	"os"
 )
 
@@ -22,5 +23,12 @@ func (c *ShareCmd) Run() error {
 		return fmt.Errorf("'%s' is a directory", c.File)
 	}
 	fmt.Printf("Share file %s via port %d", c.File, c.Port)
+
+	http.ListenAndServe(fmt.Sprintf("0.0.0.0:%d", c.Port), c)
+
 	return nil
+}
+
+func (c *ShareCmd) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	http.ServeFile(w, r, c.File)
 }
