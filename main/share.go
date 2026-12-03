@@ -24,9 +24,7 @@ func (c *ShareCmd) Run() error {
 	}
 	fmt.Printf("Share file %s via port %d", c.File, c.Port)
 
-	http.ListenAndServe(fmt.Sprintf("0.0.0.0:%d", c.Port), c)
-
-	return nil
+	return http.ListenAndServe(fmt.Sprintf("0.0.0.0:%d", c.Port), c)
 }
 
 func (c *ShareCmd) ServeHTTP(w http.ResponseWriter, r *http.Request) {
